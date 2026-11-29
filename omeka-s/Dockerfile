@@ -33,10 +33,14 @@ FROM omeka-s-deps AS builder
 COPY --from=composer /usr/bin/composer /usr/bin/composer
 
 RUN apt install -y --no-install-recommends \
-     git mariadb-client
+     git mariadb-client ca-certificates 
+
+COPY zscaler-root-ca.crt /usr/local/share/ca-certificates/zscaler-root-ca.crt
+RUN update-ca-certificates
 
 ARG OMEKA_DIST_URL=https://github.com/Systemik-Solutions/ngc-omeka
-ARG OMEKA_DIST_BRANCH=v1.3.0
+ARG OMEKA_DIST_BRANCH=carceral-migrate-202612
+
 ARG INSTALL_DIR=/var/www/html
 
 RUN mkdir -p $INSTALL_DIR
