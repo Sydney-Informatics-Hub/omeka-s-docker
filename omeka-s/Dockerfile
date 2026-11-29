@@ -38,7 +38,7 @@ RUN apt install -y --no-install-recommends \
 COPY zscaler-root-ca.crt /usr/local/share/ca-certificates/zscaler-root-ca.crt
 RUN update-ca-certificates
 
-ARG OMEKA_DIST_URL=https://github.com/Systemik-Solutions/ngc-omeka
+ARG OMEKA_DIST_URL=https://github.com/Sydney-Informatics-Hub/ngc-omeka
 ARG OMEKA_DIST_BRANCH=carceral-migrate-202612
 
 ARG INSTALL_DIR=/var/www/html
