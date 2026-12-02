@@ -41,6 +41,8 @@ if (PHP_SAPI !== 'cli') {
     exit(1);
 }
 
+const OMEKA_ROOT = '/var/www/html/public';
+
 $options = getopt('', ['email:', 'name:', 'password:', 'find-by-email::', 'role::']);
 foreach (['email', 'name', 'password'] as $required) {
     if (empty($options[$required])) {
@@ -55,9 +57,9 @@ $targetPassword = $options['password'];
 $placeholderEmail = $options['find-by-email'] ?? null;
 $role = $options['role'] ?? 'global_admin';
 
-require __DIR__ . '/bootstrap.php';
+require OMEKA_ROOT . '/bootstrap.php';
 $app = \Laminas\Mvc\Application::init(
-    require __DIR__ . '/application/config/application.config.php'
+    require OMEKA_ROOT . '/application/config/application.config.php'
 );
 $services = $app->getServiceManager();
 
