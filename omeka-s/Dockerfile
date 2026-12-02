@@ -37,7 +37,7 @@ FROM omeka-s-deps AS builder
 
 COPY --from=composer /usr/bin/composer /usr/bin/composer
 
-RUN apt install -y --no-install-recommends \
+RUN apt update && apt install -y --no-install-recommends \
      git mariadb-client
 
 ARG OMEKA_DIST_URL=https://github.com/Systemik-Solutions/ngc-omeka
