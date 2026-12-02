@@ -14,12 +14,19 @@
 use Oidc\Settings as S;
 
 
-require __DIR__ . '/bootstrap.php';
+if (PHP_SAPI !== 'cli') {
+    fwrite(STDERR, "CLI only\n");
+    exit(1);
+}
+
+const OMEKA_ROOT = '/var/www/html/public';
+
+require OMEKA_ROOT . '/bootstrap.php';
 
 $options = getopt('', [ 'config::']);
 
 $app = \Omeka\Mvc\Application::init(
-    require __DIR__ . '/application/config/application.config.php'
+    require OMEKA_ROOT . '/application/config/application.config.php'
 );
 $services = $app->getServiceManager();
 

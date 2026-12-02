@@ -85,8 +85,10 @@ COPY assets/php-init /var/www/html
 # deployment - see the docker-compose.yml
 
 COPY database.ini.tpl /var/www/html/public/config/database.ini.tpl
-COPY reset-admin.php /var/www/html/public/reset-admin.php
-COPY reset-settings.php /var/www/html/public/reset-settings.php
-COPY set-oidc-config.php /var/www/html/public/set-oidc-config.php
+COPY reset-admin.php /opt/omeka-scripts/reset-admin.php
+COPY reset-settings.php /opt/omeka-scripts/reset-settings.php
+COPY module-migration.php /opt/omeka-scripts/module-migration.php 
+COPY set-oidc-config.php /opt/omeka-scripts/set-oidc-config.php
+
 RUN chown -R www-data:www-data /var/www/html
 

@@ -42,6 +42,8 @@ if (PHP_SAPI !== 'cli') {
     exit(1);
 }
 
+const OMEKA_ROOT = '/var/www/html/public';
+
 $options = getopt('', [
     'installation-title::',
     'administrator-email::',
@@ -52,9 +54,9 @@ $options = getopt('', [
     'find-site-by-slug::',
 ]);
 
-require __DIR__ . '/bootstrap.php';
+require OMEKA_ROOT . '/bootstrap.php';
 $app = \Laminas\Mvc\Application::init(
-    require __DIR__ . '/application/config/application.config.php'
+    require OMEKA_ROOT . '/application/config/application.config.php'
 );
 $services = $app->getServiceManager();
 
