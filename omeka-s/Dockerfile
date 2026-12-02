@@ -8,19 +8,24 @@ FROM php:8.2.35-apache AS omeka-s-deps
 
 ENV APACHE_DOCUMENT_ROOT /var/www/html/public
 
+RUN echo "Modify this line to rebuild everything"
+
 RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf
 RUN sed -ri -e 's!/var/www/!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf
 RUN a2enmod rewrite
 
 ADD --chmod=0755 https://github.com/mlocati/docker-php-extension-installer/releases/latest/download/install-php-extensions /usr/local/bin/
 
-RUN apt update && apt install -y --no-install-recommends imagemagick
+RUN apt update && apt install -y --no-install-recommends \
+   ca-certificates 
+
+COPY zscaler-root-ca.crt /usr/local/share/ca-certificates/zscaler-root-ca.crt
+RUN update-ca-certificates
+
+RUN apt install -y --no-install-recommends imagemagick gettext-base
 
 RUN install-php-extensions imagick intl pdo_mysql zip
 
-RUN apt update \
-    && apt install -y --no-install-recommends \
-       imagemagick gettext-base
 
 #####################################################################
 # builder is a build stage which is used by the docker-compose-build.yml
@@ -32,11 +37,12 @@ FROM omeka-s-deps AS builder
 
 COPY --from=composer /usr/bin/composer /usr/bin/composer
 
-RUN apt install -y --no-install-recommends \
-     git mariadb-client ca-certificates 
+RUN apt update && apt install -y --no-install-recommends \
+     git mariadb-client 
 
-COPY zscaler-root-ca.crt /usr/local/share/ca-certificates/zscaler-root-ca.crt
-RUN update-ca-certificates
+
+RUN echo "Modify this line to force Docker to update the distro"
+
 
 ARG OMEKA_DIST_URL=https://github.com/Sydney-Informatics-Hub/ngc-omeka
 ARG OMEKA_DIST_BRANCH=carceral-migrate-202612
@@ -46,6 +52,7 @@ ARG INSTALL_DIR=/var/www/html
 RUN mkdir -p $INSTALL_DIR
 
 RUN git clone --depth 1 --branch $OMEKA_DIST_BRANCH $OMEKA_DIST_URL $INSTALL_DIR
+
 
 WORKDIR $INSTALL_DIR
 
@@ -76,6 +83,7 @@ CMD [ "apache-foreground" ]
 
 FROM omeka-s-deps AS main
 
+RUN echo "Please rebuild me, ay"
 COPY docker-entrypoint.sh /docker-entrypoint.sh
 RUN chmod +x /docker-entrypoint.sh
 
@@ -88,9 +96,11 @@ COPY assets/php-init /var/www/html
 # this is so that we can inject the database password at
 # deployment - see the docker-compose.yml
 
+
 COPY database.ini.tpl /var/www/html/public/config/database.ini.tpl
 COPY reset-admin.php /var/www/html/public/reset-admin.php
 COPY reset-settings.php /var/www/html/public/reset-settings.php
+COPY module-migration.php /var/www/html/public/module-migration.php 
 COPY set-oidc-config.php /var/www/html/public/set-oidc-config.php
 RUN chown -R www-data:www-data /var/www/html
 

@@ -92,11 +92,8 @@ if (!empty($options['site-title']) || !empty($options['site-slug']) || !empty($o
     if (!$site) {
         $sites = $repo->findAll();
         if (count($sites) !== 1) {
-            fwrite(STDERR, sprintf(
-                "Couldn't find the placeholder site, and there isn't exactly one site to assume (found %d). Refusing to guess; pass --find-site-by-slug.\n",
-                count($sites)
-            ));
-            exit(1);
+            fwrite(STDERR, "Couldn't find the placeholder site, not resetting");
+            exit(0);
         }
         $site = $sites[0];
     }

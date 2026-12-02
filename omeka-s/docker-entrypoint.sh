@@ -42,6 +42,8 @@ php reset-settings.php \
     --site-slug="$OMEKA_SITE_SLUG" \
     --find-site-by-slug="$OMEKA_BUILD_SITE_SLUG"
 
+php module-migration.php
+
 php set-oidc-config.php --config="/run/secrets/oidc_config"
 
 exec docker-php-entrypoint apache2-foreground
