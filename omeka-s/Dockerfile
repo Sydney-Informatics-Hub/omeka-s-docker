@@ -8,19 +8,24 @@ FROM php:8.2.35-apache AS omeka-s-deps
 
 ENV APACHE_DOCUMENT_ROOT /var/www/html/public
 
+RUN echo "Modify this line to rebuild everything"
+
 RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf
 RUN sed -ri -e 's!/var/www/!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf
 RUN a2enmod rewrite
 
 ADD --chmod=0755 https://github.com/mlocati/docker-php-extension-installer/releases/latest/download/install-php-extensions /usr/local/bin/
 
-RUN apt update && apt install -y --no-install-recommends imagemagick
+RUN apt update && apt install -y --no-install-recommends \
+   ca-certificates 
+
+COPY zscaler-root-ca.crt /usr/local/share/ca-certificates/zscaler-root-ca.crt
+RUN update-ca-certificates
+
+RUN apt install -y --no-install-recommends imagemagick gettext-base
 
 RUN install-php-extensions imagick intl pdo_mysql zip
 
-RUN apt update \
-    && apt install -y --no-install-recommends \
-       imagemagick gettext-base
 
 #####################################################################
 # builder is a build stage which is used by the docker-compose-build.yml
