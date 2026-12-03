@@ -80,7 +80,6 @@ if (!$user) {
             $placeholderEmail ?? '(none given)'
         ));
         exit(0);
-    }
 }
 
 $user->setEmail($targetEmail);
