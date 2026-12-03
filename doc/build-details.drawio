@@ -1,6 +1,6 @@
 <mxfile host="Electron">
   <diagram name="Page-1" id="TuJvR1knaWleVM43Kp3Q">
-    <mxGraphModel dx="1162" dy="771" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+    <mxGraphModel dx="1176" dy="733" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -79,7 +79,7 @@
         <mxCell id="j6wu0i0HrB0luyZ_Un_A-29" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="build omeka-s" vertex="1">
           <mxGeometry height="60" width="100" x="190" y="380" as="geometry" />
         </mxCell>
-        <mxCell id="j6wu0i0HrB0luyZ_Un_A-60" edge="1" parent="1" source="j6wu0i0HrB0luyZ_Un_A-33" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="j6wu0i0HrB0luyZ_Un_A-49" value="cloud-init pull">
+        <mxCell id="j6wu0i0HrB0luyZ_Un_A-60" edge="1" parent="1" source="j6wu0i0HrB0luyZ_Un_A-33" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="j6wu0i0HrB0luyZ_Un_A-49" value="docker pull">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="j6wu0i0HrB0luyZ_Un_A-33" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="omekas s&lt;br&gt;docker image" vertex="1">
@@ -112,13 +112,13 @@
           <mxGeometry height="30" width="170" x="160" y="610" as="geometry" />
         </mxCell>
         <mxCell id="j6wu0i0HrB0luyZ_Un_A-44" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;dashed=1;" value="" vertex="1">
-          <mxGeometry height="100" width="160" x="340" y="360" as="geometry" />
+          <mxGeometry height="250" width="160" x="340" y="360" as="geometry" />
         </mxCell>
-        <mxCell id="j6wu0i0HrB0luyZ_Un_A-45" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="deploy omeka" vertex="1">
+        <mxCell id="j6wu0i0HrB0luyZ_Un_A-45" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Docker build with modules" vertex="1">
           <mxGeometry height="60" width="100" x="370" y="380" as="geometry" />
         </mxCell>
         <mxCell id="j6wu0i0HrB0luyZ_Un_A-46" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;fontStyle=1" value="local build (stage 2)" vertex="1">
-          <mxGeometry height="30" width="150" x="340" y="464" as="geometry" />
+          <mxGeometry height="30" width="150" x="340" y="610" as="geometry" />
         </mxCell>
         <mxCell id="j6wu0i0HrB0luyZ_Un_A-48" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#d5e8d4;strokeColor=#82b366;" value="db" vertex="1">
           <mxGeometry height="70" width="80" x="1030" y="500" as="geometry" />
@@ -150,10 +150,13 @@
         <mxCell id="j6wu0i0HrB0luyZ_Un_A-64" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="secrets" vertex="1">
           <mxGeometry height="20" width="80" x="1030" y="380" as="geometry" />
         </mxCell>
-        <mxCell id="j6wu0i0HrB0luyZ_Un_A-74" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="init-db.sql" vertex="1">
-          <mxGeometry height="60" width="120" x="545" y="505" as="geometry" />
+        <mxCell id="lNH-zCQxz3cXL9bB4yX7-2" edge="1" parent="1" source="j6wu0i0HrB0luyZ_Un_A-74" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="lNH-zCQxz3cXL9bB4yX7-1">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="j6wu0i0HrB0luyZ_Un_A-75" edge="1" parent="1" source="j6wu0i0HrB0luyZ_Un_A-74" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" target="j6wu0i0HrB0luyZ_Un_A-48" value="cloud-init file for mariadb image">
+        <mxCell id="j6wu0i0HrB0luyZ_Un_A-74" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Docker build with initial db state" vertex="1">
+          <mxGeometry height="60" width="100" x="370" y="505" as="geometry" />
+        </mxCell>
+        <mxCell id="j6wu0i0HrB0luyZ_Un_A-75" edge="1" parent="1" source="lNH-zCQxz3cXL9bB4yX7-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" target="j6wu0i0HrB0luyZ_Un_A-48" value="docker pull">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="j6wu0i0HrB0luyZ_Un_A-76" edge="1" parent="1" source="j6wu0i0HrB0luyZ_Un_A-25" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0;entryDx=0;entryDy=15;entryPerimeter=0;" target="j6wu0i0HrB0luyZ_Un_A-48" value="mariadb&lt;br&gt;credentials from&lt;br&gt;secrets via&amp;nbsp;&lt;br&gt;contaner env">
@@ -164,6 +167,9 @@
             <mxPoint x="650" y="430" as="sourcePoint" />
             <mxPoint x="700" y="380" as="targetPoint" />
           </mxGeometry>
+        </mxCell>
+        <mxCell id="lNH-zCQxz3cXL9bB4yX7-1" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="maria db docker image" vertex="1">
+          <mxGeometry height="60" width="120" x="545" y="505" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
