@@ -27,7 +27,6 @@ services:
       omeka-s-db:
         condition: service_healthy
     volumes:
-      - omeka-s-app:/var/www/html
       - ./volumes/files:/var/www/html/public/files
     secrets:
       - mariadb_password
