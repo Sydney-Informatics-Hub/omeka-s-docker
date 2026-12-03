@@ -74,28 +74,14 @@ if ($placeholderEmail !== null) {
 }
 
 if (!$user) {
-    // Placeholder not found (or none given). Two possibilities:
-    // already reset on a previous boot, or we need to fall back to
-    // "the one global admin" heuristic.
-    $already = $repo->findOneBy(['email' => $targetEmail]);
-    if ($already) {
-        echo "Admin already has email {$targetEmail}; nothing to do.\n";
-        exit(0);
-    }
 
-    $admins = $repo->findBy(['role' => $role]);
-    if (count($admins) !== 1) {
-        fwrite(STDERR, sprintf(
-            "Couldn't find placeholder admin '%s', target email '%s' doesn't exist yet, ".
-            "and there isn't exactly one '%s' user to assume (found %d). Refusing to guess.\n",
-            $placeholderEmail ?? '(none given)',
-            $targetEmail,
-            $role,
-            count($admins)
+    // if the placeholder is not found, take this to mean that
+    // this is a migrated database and already has a local admin account.
+    // just emit a warning and exit 0
+    fwrite(STDERR, sprintf("Couldn't find placeholder admin '%s', not resetting",
+            $placeholderEmail ?? '(none given)'
         ));
-        exit(1);
-    }
-    $user = $admins[0];
+        exit(0);
 }
 
 $user->setEmail($targetEmail);

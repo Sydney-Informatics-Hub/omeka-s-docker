@@ -40,8 +40,9 @@ COPY --from=composer /usr/bin/composer /usr/bin/composer
 RUN apt update && apt install -y --no-install-recommends \
      git mariadb-client
 
-ARG OMEKA_DIST_URL=https://github.com/Systemik-Solutions/ngc-omeka
-ARG OMEKA_DIST_BRANCH=v1.3.0
+ARG OMEKA_DIST_URL=https://github.com/Sydney-Informatics-Hub/ngc-omeka
+ARG OMEKA_DIST_BRANCH=1.4.0
+
 ARG INSTALL_DIR=/var/www/html
 
 RUN mkdir -p $INSTALL_DIR
