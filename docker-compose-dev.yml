@@ -26,8 +26,6 @@ services:
     depends_on:
       omeka-s-db:
         condition: service_healthy
-    volumes:
-      - omeka-s-app:/var/www/html
     secrets:
       - mariadb_password
       - omeka_admin_user
