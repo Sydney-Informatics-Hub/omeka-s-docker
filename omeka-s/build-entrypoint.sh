@@ -3,7 +3,7 @@
 # This is the pre-build entrypoint which installs modules and
 # resource templates
 
-set -ex pipefail
+set -e pipefail
 
 cd /var/www/html
 
@@ -19,8 +19,10 @@ export OMEKA_SITE_SLUG=$(</run/secrets/omeka_build_site_slug)
 
 envsubst < /var/www/html/config/config.tpl > /var/www/html/config/config.json
 
-
 php console install -y
+
+rm /var/www/html/config/config.tpl
+rm /var/www/html/config/config.json
 
 # dump the database so that it can be picked up by the prod docker
 

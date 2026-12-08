@@ -40,7 +40,6 @@ ARG INSTALL_DIR=/var/www/html
 RUN mkdir -p $INSTALL_DIR
 
 RUN git clone --depth 1 --branch $OMEKA_DIST_BRANCH $OMEKA_DIST_URL $INSTALL_DIR
-
 WORKDIR $INSTALL_DIR
 
 RUN composer install

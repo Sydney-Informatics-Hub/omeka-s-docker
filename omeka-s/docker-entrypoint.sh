@@ -20,10 +20,10 @@ export OMEKA_SITE_TITLE=$(</run/secrets/omeka_site_title)
 export OMEKA_SITE_SLUG=$(</run/secrets/omeka_site_slug)
 export OMEKA_BUILD_SITE_SLUG=$(</run/secrets/omeka_build_site_slug)
 
-# note: I don't think config.json is used after installation so
-# it should probably be cleaned up
-envsubst < /var/www/html/config/config.tpl > /var/www/html/config/config.json
 envsubst < /var/www/html/public/config/database.ini.tpl > /var/www/html/public/config/database.ini
+
+chown www-data:www-data /var/www/html/public/config/database.ini
+chmod 600 /var/www/html/public/config/database.ini
 
 cd /var/www/html/public
 
