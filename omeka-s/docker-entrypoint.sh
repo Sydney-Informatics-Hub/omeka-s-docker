@@ -4,7 +4,7 @@
 # database credentials, resets the local admin password if it
 # hasn't already been created, and configures the OIDC connector
 
-set -ex pipefail
+set -e pipefail
 
 cd /var/www/html
 
