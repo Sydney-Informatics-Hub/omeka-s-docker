@@ -47,6 +47,7 @@ $settingMap = [
 
 if( empty($options['find-site-by-slug']) ) {
     echo "Empty or missing --find-site-by-slug, not updating settings";
+    exit(0);
 }
 
 // --- Default site: rename it and/or point default_site at it -----------
