@@ -2,3 +2,4 @@
 omeka-s/assets/
 db-init/
 secrets/
+scripts/make_oidc_secrets.sh
