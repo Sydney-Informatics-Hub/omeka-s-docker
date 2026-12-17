@@ -14,7 +14,13 @@ RUN a2enmod rewrite
 
 ADD --chmod=0755 https://github.com/mlocati/docker-php-extension-installer/releases/latest/download/install-php-extensions /usr/local/bin/
 
-RUN apt update && apt install -y --no-install-recommends imagemagick gettext-base
+RUN apt update && apt install -y --no-install-recommends \
+    ca-certificates imagemagick gettext-base
+
+# TEMPORARY: trust the Zscaler root CA so that SSL requests during the
+# build/install work behind the proxy. It is removed again in the main stage.
+COPY zscaler-root-ca.crt /usr/local/share/ca-certificates/zscaler-root-ca.crt
+RUN update-ca-certificates
 
 RUN install-php-extensions imagick intl pdo_mysql zip
 
@@ -68,6 +74,12 @@ CMD [ "apache-foreground" ]
 # docker-compose-dev.yml script
 
 FROM omeka-s-deps AS main
+
+# Remove the temporary Zscaler root CA from the trust store. Deleting the
+# file alone is not enough: the CA bundle and the /etc/ssl/certs symlinks
+# have to be regenerated, and --fresh rebuilds them from scratch.
+RUN rm -f /usr/local/share/ca-certificates/zscaler-root-ca.crt \
+    && update-ca-certificates --fresh
 
 COPY docker-entrypoint.sh /docker-entrypoint.sh
 RUN chmod +x /docker-entrypoint.sh
