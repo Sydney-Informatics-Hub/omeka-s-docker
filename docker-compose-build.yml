@@ -24,6 +24,8 @@ services:
       MARIADB_USER: omekas
       MARIADB_HOST: omeka-s-db
       MARIADB_PORT: 3306
+      HOST_UID: ${HOST_UID:-}
+      HOST_GID: ${HOST_GID:-}
     ports:
       - '127.0.0.1:8080:80'
     networks:

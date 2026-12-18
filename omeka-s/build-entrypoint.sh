@@ -3,7 +3,7 @@
 # This is the pre-build entrypoint which installs modules and
 # resource templates
 
-set -e pipefail
+set -eo pipefail
 
 cd /var/www/html
 
@@ -34,4 +34,12 @@ mariadb-dump --host $MARIADB_HOST --user $MARIADB_USER -p$MARIADB_PASSWORD --all
 rm -rf /php-init/*
 
 cp -r /var/www/html/* /php-init/
+
+# hand the outputs back to the user who ran the build, otherwise on a
+# Linux host they're owned by root (HOST_UID / HOST_GID are set by
+# scripts/build.sh)
+
+if [ -n "${HOST_UID:-}" ]; then
+	chown -R "$HOST_UID:${HOST_GID:-$HOST_UID}" /init-db /php-init
+fi
 
