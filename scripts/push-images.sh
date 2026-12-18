@@ -1,7 +1,7 @@
 #!/bin/bash
 
-REGISTRY=registry.rc.nectar.org.au/curated-collections-private/
-TAG=v2.0.1
+REGISTRY=registry.rc.nectar.org.au/curated-collections/
+TAG=v2.0.2
 
 # Note: if you are pushing for a specific project (ie this is a migration)
 # then the repo names should be cc-$PROJECT-omeka-s and cc-$PROJECT_mariadb
@@ -12,8 +12,8 @@ TAG=v2.0.1
 OMEKA_IMAGE=omeka-s-linux-omeka-s-app:latest
 MARIADB_IMAGE=omeka-s-linux-omeka-s-db:latest
 
-OMEKA_REPO="${REGISTRY}cc-carceral-omeka-s:${TAG}"
-MARIADB_REPO=${REGISTRY}cc-carceral-mariadb:${TAG}
+OMEKA_REPO="${REGISTRY}cc-omeka-s:${TAG}"
+MARIADB_REPO=${REGISTRY}cc-mariadb:${TAG}
 
 docker tag "$OMEKA_IMAGE" "${OMEKA_REPO}"
 docker push "${OMEKA_REPO}"
